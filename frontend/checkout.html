@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Checkout - Umiya Agro</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body style="background-color: #f4f7f6;">
+
+    <header class="main-nav" style="box-shadow: var(--shadow-sm); position: static;">
+        <div class="container" style="justify-content: center; display: flex; height: 100%; align-items: center;">
+            <a href="/" style="display: flex; align-items: center; gap: 10px;">
+                <div class="logo-icon"><i class="fas fa-seedling"></i></div>
+                <div class="logo-text"><span class="logo-name">Umiya Agro</span><span class="logo-tagline">Secure
+                        Checkout</span></div>
+            </a>
+        </div>
+    </header>
+
+    <div class="container" style="margin-top: 40px; margin-bottom: 60px;">
+        <div class="checkout-layout">
+
+            <div class="checkout-left">
+                <div class="checkout-box">
+
+                    <div class="checkout-stepper">
+                        <div class="step active" id="step1-indicator">
+                            <div class="step-circle"><i class="fas fa-map-marker-alt"></i></div><span>Shipping</span>
+                        </div>
+                        <div class="step-line"></div>
+                        <div class="step" id="step2-indicator">
+                            <div class="step-circle"><i class="fas fa-wallet"></i></div><span>Payment</span>
+                        </div>
+                        <div class="step-line"></div>
+                        <div class="step" id="step3-indicator">
+                            <div class="step-circle"><i class="fas fa-receipt"></i></div><span>Receipt</span>
+                        </div>
+                    </div>
+
+                    <div class="checkout-step active" id="step-shipping">
+                        <h2 style="font-family: var(--font-heading); margin-bottom: 20px;"><i
+                                class="fas fa-shipping-fast" style="color:var(--primary)"></i> Delivery Address</h2>
+                        <form id="shippingForm">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-user"></i>
+                                    <input type="text" id="shipName" placeholder="Enter recipient name" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone Number</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-phone-alt"></i>
+                                    <input type="tel" id="shipPhone" placeholder="10-digit phone number" required
+                                        pattern="[0-9]{10}">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Full Address</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-home"></i>
+                                    <input type="text" id="shipAddress" placeholder="House/Flat No., Street, Landmark"
+                                        required>
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 15px;">
+                                <div class="form-group" style="flex: 1;">
+                                    <label>City</label>
+                                    <div class="input-wrapper">
+                                        <i class="fas fa-city"></i>
+                                        <input type="text" id="shipCity" placeholder="City" required>
+                                    </div>
+                                </div>
+                                <div class="form-group" style="flex: 1;">
+                                    <label>PIN Code</label>
+                                    <div class="input-wrapper">
+                                        <i class="fas fa-map-pin"></i>
+                                        <input type="text" id="shipPin" placeholder="6 Digits" required
+                                            pattern="[0-9]{6}">
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block"
+                                style="margin-top: 10px; font-size: 1.1rem; padding: 14px;">Continue to Payment <i
+                                    class="fas fa-arrow-right"></i></button>
+                        </form>
+                    </div>
+
+                    <div class="checkout-step" id="step-payment" style="display: none;">
+                        <h2 style="font-family: var(--font-heading); margin-bottom: 20px;"><i class="fas fa-lock"
+                                style="color:var(--primary)"></i> Secure Payment</h2>
+
+                        <div class="payment-methods">
+                            <div class="pay-method active" data-method="card">
+                                <i class="fas fa-credit-card"></i><span>Card</span>
+                            </div>
+                            <div class="pay-method" data-method="upi">
+                                <i class="fas fa-qrcode"></i><span>UPI / QR</span>
+                            </div>
+                            <div class="pay-method" data-method="cod">
+                                <i class="fas fa-truck"></i><span>COD</span>
+                            </div>
+                        </div>
+
+                        <form id="paymentForm">
+                            <div id="card-view">
+                                <div class="mock-credit-card">
+                                    <div class="card-chip"><i class="fas fa-microchip"></i> <i class="fas fa-wifi"
+                                            style="transform: rotate(90deg); margin-left: 10px;"></i></div>
+                                    <div class="card-number" id="displayCardNum">#### #### #### ####</div>
+                                    <div class="card-details">
+                                        <div><span
+                                                style="font-size: 0.65rem; opacity: 0.8; text-transform: uppercase;">Card
+                                                Holder</span>
+                                            <div id="displayCardName">YOUR NAME</div>
+                                        </div>
+                                        <div><span
+                                                style="font-size: 0.65rem; opacity: 0.8; text-transform: uppercase;">Expires</span>
+                                            <div id="displayCardExp">MM/YY</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Card Number</label>
+                                    <div class="input-wrapper">
+                                        <i class="fas fa-credit-card"></i>
+                                        <input type="text" id="payCardNum" placeholder="1234 5678 9101 1121"
+                                            maxlength="19" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Card Holder Name</label>
+                                    <div class="input-wrapper">
+                                        <i class="fas fa-user"></i>
+                                        <input type="text" id="payCardName" placeholder="Name on card" required>
+                                    </div>
+                                </div>
+                                <div style="display: flex; gap: 15px;">
+                                    <div class="form-group" style="flex: 1;">
+                                        <label>Expiry (MM/YY)</label>
+                                        <div class="input-wrapper">
+                                            <i class="fas fa-calendar-alt"></i>
+                                            <input type="text" id="payCardExp" placeholder="12/26" maxlength="5"
+                                                required>
+                                        </div>
+                                    </div>
+                                    <div class="form-group" style="flex: 1;">
+                                        <label>CVV</label>
+                                        <div class="input-wrapper">
+                                            <i class="fas fa-lock"></i>
+                                            <input type="password" id="payCardCvv" placeholder="***" maxlength="3"
+                                                required>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="upi-view" style="display: none; text-align: center; padding: 20px 0;">
+                                <i class="fas fa-qrcode"
+                                    style="font-size: 6rem; color: var(--dark); border: 4px solid var(--border); padding: 10px; border-radius: 10px; margin-bottom: 15px;"></i>
+                                <h3 style="margin-bottom: 10px;">Scan to Pay</h3>
+                                <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 20px;">Use GPay,
+                                    PhonePe, or Paytm to scan this code.</p>
+
+                                <div class="form-group" style="text-align: left;">
+                                    <label>Or enter your UPI ID</label>
+                                    <div class="input-wrapper">
+                                        <i class="fas fa-at"></i>
+                                        <input type="text" id="payUpiId" placeholder="e.g., username@okhdfcbank">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="cod-view" style="display: none; text-align: center; padding: 30px 0;">
+                                <i class="fas fa-hand-holding-usd"
+                                    style="font-size: 5rem; color: var(--primary); margin-bottom: 15px;"></i>
+                                <h3>Pay on Delivery</h3>
+                                <p style="color: var(--text-light); font-size: 0.95rem;">You will pay the exact amount
+                                    to the delivery executive when your package arrives.</p>
+                            </div>
+
+                            <div style="display: flex; gap: 10px; margin-top: 25px;">
+                                <button type="button" class="btn btn-outline" id="backToShippingBtn"
+                                    style="border-color: var(--border); color: var(--dark); flex: 1;">Back</button>
+                                <button type="submit" class="btn btn-primary" id="processPaymentBtn"
+                                    style="flex: 2; background: #000; border-color: #000; font-size: 1.1rem;"><i
+                                        class="fas fa-shield-alt"></i> Complete Order</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="checkout-step" id="step-receipt" style="display: none; text-align: center;">
+                        <div class="success-checkmark" style="animation: fadeInUp 0.5s ease;"><i
+                                class="fas fa-check-circle"
+                                style="font-size: 5rem; color: var(--primary); margin-bottom: 10px;"></i></div>
+                        <h2 style="font-family: var(--font-heading); color: var(--primary);">Order Confirmed!</h2>
+                        <p style="color: var(--text-light); margin-bottom: 25px;">Thank you for shopping with Umiya
+                            Agro.</p>
+
+                        <div class="premium-receipt" id="premiumReceipt">
+                            <div class="receipt-header">
+                                <h3><i class="fas fa-seedling"></i> Umiya Agro</h3>
+                                <p>Tax Invoice / Receipt</p>
+                            </div>
+                            <div class="receipt-body">
+                                <div class="receipt-meta">
+                                    <div><span>Order ID:</span> <strong id="receiptId"></strong></div>
+                                    <div><span>Date:</span> <strong id="receiptDate"></strong></div>
+                                    <div><span>Method:</span> <strong id="receiptMethod"></strong></div>
+                                </div>
+                                <div class="receipt-divider"></div>
+                                <div class="receipt-items-list" id="receiptItemsContainer">
+                                </div>
+                                <div class="receipt-divider"></div>
+                                <div class="receipt-totals">
+                                    <div class="r-row"><span>Subtotal:</span><span id="receiptSub"></span></div>
+                                    <div class="r-row"><span>Shipping:</span><span id="receiptShip"></span></div>
+                                    <div class="r-row r-grand"><span>Total Paid:</span><span id="receiptTotal"></span>
+                                    </div>
+                                </div>
+                                <div class="receipt-divider"></div>
+                                <div class="receipt-shipping-to">
+                                    <strong>Shipped To:</strong>
+                                    <p id="receiptAddress" style="margin-top: 5px; font-size: 0.85rem; color: #555;">
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="receipt-footer">
+                                <i class="fas fa-barcode"
+                                    style="font-size: 3rem; color: #333; margin-bottom: 10px;"></i>
+                                <p>Keep this receipt for your records.</p>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; justify-content: center; gap: 15px; margin-top: 25px;">
+                            <button class="btn btn-outline" style="border-color: var(--primary); color: var(--primary);"
+                                onclick="window.print()"><i class="fas fa-file-pdf"></i> Download Invoice</button>
+                            <a href="/" class="btn btn-primary">Return to Shop</a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="checkout-right" id="orderSummaryColumn">
+                <div class="checkout-box" style="background: var(--bg-alt);">
+                    <h3
+                        style="font-family: var(--font-heading); border-bottom: 1px solid var(--border); padding-bottom: 15px; margin-bottom: 15px;">
+                        Order Summary</h3>
+
+                    <div id="checkoutItemsList"
+                        style="max-height: 350px; overflow-y: auto; margin-bottom: 15px; padding-right: 5px;">
+                    </div>
+
+                    <div style="border-top: 1px solid var(--border); padding-top: 15px;">
+                        <div
+                            style="display:flex; justify-content:space-between; margin-bottom:8px; color:var(--text-light);">
+                            <span>Subtotal</span><span id="summarySubtotal">Rs 0</span>
+                        </div>
+                        <div
+                            style="display:flex; justify-content:space-between; margin-bottom:15px; color:var(--text-light);">
+                            <span>Shipping</span><span id="summaryShipping">Rs 0</span>
+                        </div>
+                        <div
+                            style="display:flex; justify-content:space-between; font-weight:700; font-size:1.3rem; color:var(--primary);">
+                            <span>Total</span><span id="summaryTotal">Rs 0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="checkout.js"></script>
+</body>
+
+</html>
